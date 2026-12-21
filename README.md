@@ -1,7 +1,9 @@
 # UptimeWatch - Website & API Uptime Monitoring Platform
 
-**Live application: https://uptimewatch-qdrydh7sf-amrutags288-hubs-projects.vercel.app
-**Repository: https://github.com/amrutags288-hub/UptimeWatch_
+Live application: https://uptimewatch-ecru.vercel.app/
+
+Repository: https://github.com/amrutags288-hub/UptimeWatch_
+
 Video Link: https://drive.google.com/drive/folders/1bPAZ_kXZbZW73o8CUAPZ5-ckgN5J2aDm?usp=sharing
 
 UptimeWatch is a full-stack MERN application that watches your websites and APIs around the clock. You register the URLs you depend on, and a background scheduler checks each one at its own interval, records every result, calculates uptime and response times, and **automatically opens an incident the moment a site stops responding correctly** (closing it, with the downtime recorded, when it recovers).
