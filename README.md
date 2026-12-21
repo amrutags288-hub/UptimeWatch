@@ -165,20 +165,19 @@ Optional: `npm run seed` creates a demo account (`demo@uptimewatch.dev` / `Demo@
 docker compose up --build      # then open http://localhost:8080
 ```
 
-### 5. Deploying to Vercel (single project, like a serverless API + SPA)
+### 5. Deploying to Vercel
 
-The repository is pre-configured with [`vercel.json`](vercel.json) and [`api/index.js`](api/index.js): Vercel builds `client/dist` and routes `/api/*` to the serverless Express function, so the client and API share one address (no CORS setup, no `VITE_API_URL`).
+This repository is pre-configured with vercel.json and api/index.js:
 
-1. Create a free MongoDB Atlas cluster, a database user, and allow `0.0.0.0/0` under Network Access.
-2. Import this repository into Vercel (preset **Other**, root directory `./`).
-3. Add environment variables: `MONGO_URI`, `JWT_SECRET`, `CRON_SECRET`, `NODE_ENV=production`.
-4. Deploy, then open `https://<your-app>.vercel.app/api/health`.
-5. **Schedule the checks.** Serverless functions cannot keep `node-cron` running, so create a free job at [cron-job.org](https://cron-job.org) (or UptimeRobot) that calls
-   `https://<your-app>.vercel.app/api/cron/run?key=<CRON_SECRET>` every minute (or send `Authorization: Bearer <CRON_SECRET>`). Each call runs every monitor whose interval has elapsed.
+Import amrutags288-hub/UptimeWatch into Vercel using the Other Application Preset.
 
-### 6. Deploying to an always-on server instead
+Set MONGO_URI, JWT_SECRET, CRON_SECRET, and NODE_ENV=production in Vercel Environment Variables (and allow 0.0.0.0/0 in MongoDB Atlas Network Access).
 
-On a host that keeps a process alive (Render, Railway, a VPS, Docker), run `server/src/server.js`: it starts the built-in `node-cron` scheduler itself and no external trigger is needed.
+Deploy — Vercel builds client/dist and routes /api/* to the serverless Express function.
+
+Open https://<your-app>.vercel.app/api/health to verify the deployment.
+
+Schedule the checks. Since serverless functions cannot keep node-cron running, configure a free external cron service such as cron-job.org to call https://<your-app>.vercel.app/api/cron/run?key=<CRON_SECRET> every minute (or use Authorization: Bearer <CRON_SECRET> if supported).
 
 ## Testing & Known Limitations
 
