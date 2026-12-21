@@ -208,36 +208,29 @@ Result: all 5 test suites and 43 tests pass.
 
 ## Screenshots & Demonstration
 
-_Add screenshots to `docs/screenshots/` (run `npm run seed` first so the dashboard has data):_
-
-- Dashboard with heartbeat strips: `docs/screenshots/dashboard.png`
-- Monitor detail with response-time chart: `docs/screenshots/monitor-detail.png`
-- Incidents list: `docs/screenshots/incidents.png`
-
-Demo video / live link: _add here_
+Live Deployment link:
 
 ## AI Development Experience & Code0 Activities
 
-> **Replace every bracketed placeholder below with what you really did.** Only keep an activity if you actually performed it with the Code0 (CodeZero) extension, and write what you personally checked, including anything Code0 got wrong.
-
 During development, the Code0 (CodeZero) VS Code extension (`frigga.code0`) was used inside VS Code. _[1 to 2 sentences: how you worked with it, for example "every suggestion was read before approval, checked with git diff, and verified with npm test".]_
+**Activity 1: Explaining the Checker and Incident Lifecycle (`server/src/services/checker.js` & `server/src/models/Incident.js`)**
 
-### Activity 1: _[title]_ (`[file path]`)
-- **Task performed using Code0:** _[what you asked]_
-- **Suggestions/changes provided:** _[what it explained or changed]_
-- **Independently verified:** _[what you read, ran or tested; anything you corrected or rejected]_
-- **Final outcome:** _[what was committed or what you learned]_
+* Task performed using Code0: Asked CodeZero to explain step by step how a check becomes an Up or Down result, when an incident opens and closes, and how the unique partial index prevents two overlapping checks from creating two open incidents, with a short example.
+* Suggestions/changes provided: CodeZero read `checker.js` and `Incident.js` and traced the flow. `performRequest` sets `isUp` only when the response status equals `expectedStatus`. `recordResult` then calls `resolveOpenIncident` on Up or `openIncident` on Down. The partial unique index on `{ monitor: 1 }` with `partialFilterExpression: { status: 'open' }` makes a second concurrent create fail with E11000, which `openIncident` catches and ignores. It illustrated this with a 10:00-10:06 timeline. No code was changed.
+* Independently verified: Cross-checked the explanation against the referenced lines in `checker.js` and `Incident.js`. Confirmed that relying on the duplicate-key error is what makes overlapping failures safe, rather than a check-then-insert in application code, which would be racy.
+* Final outcome: Used as documentation-level understanding of the incident lifecycle; no code changes were needed.
 
-### Activity 2: _[title]_ (`[file path]`)
-- **Task performed using Code0:** _[...]_
-- **Suggestions/changes provided:** _[...]_
-- **Independently verified:** _[...]_
-- **Final outcome:** _[...]_
+**Activity 2: Closing the Redirect-to-Internal-Address SSRF Gap (`server/src/services/checker.js` & `server/tests/checker.test.js`)**
 
-### Activity 3: _[title]_ (`[file path]`)
-- **Task performed using Code0:** _[...]_
-- **Suggestions/changes provided:** _[...]_
-- **Independently verified:** _[...]_
-- **Final outcome:** _[...]_
+* Task performed using Code0: Asked CodeZero to review `urlGuard.js` and how `checker.js` uses it with axios, then close the gap described in the README, where a public URL that redirects to an internal address is not blocked, with a minimal change and a test.
+* Suggestions/changes provided: CodeZero found that `assertPublicUrl` validates only the initial URL while axios was configured with `maxRedirects: 3`. It changed this to `maxRedirects: 0` so redirects are never followed. It also added a test in `checker.test.js` where a 302 to `http://169.254.169.254/latest/meta-data` yields `isUp: false` and only one `axios.get` call.
+* Independently verified: Ran `checker.test.js` and `urlGuard.test.js` (29/29 passing). Compared disabling redirects against validating every redirect hop with `assertPublicUrl`, which needs more code. Noted the trade-off that monitors for sites that legitimately redirect (e.g. http to https) now report Down unless `expectedStatus` is 3xx. Also noted that because axios is mocked, the test alone would not catch the option being reverted, so it should assert that `axios.get` is called with `maxRedirects: 0`.
+* Final outcome: Accepted and committed; redirects are no longer followed, so a public URL can no longer be used to reach internal hosts.
 
-_(Add Activities 4 and 5 if you did them.)_
+**Activity 3: Error Handler and JWT Auth Review (`server/src/middleware/errorHandler.js` & `server/src/middleware/auth.js`)**
+
+* Task performed using Code0: Asked CodeZero to review `errorHandler.js` and `auth.js` for production information leaks and wrong JWT status codes, and to suggest small, safe improvements that keep the `{ message, details }` response shape.
+* Suggestions/changes provided: CodeZero flagged that `console.error(err)` logs full stack traces in production and that `err.details` from Mongoose errors could expose field names or values. It proposed logging only the error name in production and normalizing `details` to strings. It judged `auth.js` already safe, since its generic 401 `Invalid or expired token` leaks nothing, and offered an optional split between `TokenExpiredError` and other JWT errors.
+* Independently verified: Reviewed the proposed code instead of applying it blindly and found two problems. The optional `auth.js` snippet left a stray `jwt.verify` call outside the `try` block, and collapsing object-valued `details` into a string changes the field's type, which could break clients that expect an array or object. Also judged the timing-probe concern in `auth.js` too weak to act on.
+* Final outcome: `auth.js` left unchanged; `errorHandler.js` changes limited to production logging and `details` handling that preserves the `{ message, details }` shape.
+
