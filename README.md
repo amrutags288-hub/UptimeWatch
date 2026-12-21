@@ -1,6 +1,6 @@
 # UptimeWatch - Website & API Uptime Monitoring Platform
 
-**Live application: uptimewatch-ecru.vercel.app
+**Live application: https://uptimewatch-qdrydh7sf-amrutags288-hubs-projects.vercel.app
 **Repository: https://github.com/amrutags288-hub/UptimeWatch_
 Video Link: https://drive.google.com/drive/folders/1bPAZ_kXZbZW73o8CUAPZ5-ckgN5J2aDm?usp=sharing
 
