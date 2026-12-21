@@ -1,4 +1,4 @@
-# UptimeWatch - Website & API Uptime Monitoring Platform
+<img width="959" height="462" alt="image" src="https://github.com/user-attachments/assets/03a2f503-b33b-4644-a4f7-063cf4eb6b64" /># UptimeWatch - Website & API Uptime Monitoring Platform
 
 Live application: https://uptimewatch-ecru.vercel.app/
 
@@ -208,7 +208,55 @@ Result: all 5 test suites and 43 tests pass.
 
 ## Screenshots & Demonstration
 
-Live Deployment link:
+Live Deployment link: https://uptimewatch-ecru.vercel.app/
+
+**1. Login & Authentication**
+
+Users sign in with JWT-based authentication and only see their own monitors.
+
+![Login](docs/screenshots/01-login.png)
+
+**2. User Registration**
+
+New users create an account to get their own isolated monitoring workspace.
+
+![Register](docs/screenshots/02-register.png)
+
+**3. Monitoring Dashboard**
+
+Lists every monitor with its Up/Down status, response time and last-checked time.
+
+![Dashboard](docs/screenshots/03-dashboard.png)
+
+**4. Add Monitor**
+
+Configure the URL, expected status code and check interval for each monitor.
+
+![Add Monitor](docs/screenshots/04-add-monitor.png)
+
+**5. SSRF Protection**
+
+Private and internal addresses (for example `localhost` and `169.254.169.254`) are rejected, and redirects are not followed, so a public URL cannot be used to reach internal hosts.
+
+![SSRF protection](docs/screenshots/05-ssrf-blocked.png)
+
+**6. Monitor Details & Response History**
+
+Shows recent checks and response-time history for a single monitor.
+
+![Monitor details](docs/screenshots/06-monitor-details.png)
+
+**7. Incident Tracking**
+
+An incident opens on the first failed check and resolves automatically when the monitor recovers, with the duration recorded. A unique partial index guarantees at most one open incident per monitor, even when checks overlap.
+
+![Incidents](docs/screenshots/07-incidents.png)
+
+**8. Automated Tests**
+
+Backend tests cover the checker, incident lifecycle and URL guard.
+
+![Tests passing](docs/screenshots/08-tests.png)
 
 ## AI Development Experience & Code0 Activities
 
