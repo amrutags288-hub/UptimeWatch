@@ -165,19 +165,15 @@ Optional: `npm run seed` creates a demo account (`demo@uptimewatch.dev` / `Demo@
 docker compose up --build      # then open http://localhost:8080
 ```
 
-### 5. Deploying to Vercel
+### ### 5. Deploying to Vercel
 
-This repository is pre-configured with vercel.json and api/index.js:
+This repository is pre-configured with [`vercel.json`](https://github.com/amrutags288-hub/UptimeWatch/blob/main/vercel.json) and [`api/index.js`](https://github.com/amrutags288-hub/UptimeWatch/blob/main/api/index.js):
 
-Import amrutags288-hub/UptimeWatch into Vercel using the Other Application Preset.
-
-Set MONGO_URI, JWT_SECRET, CRON_SECRET, and NODE_ENV=production in Vercel Environment Variables (and allow 0.0.0.0/0 in MongoDB Atlas Network Access).
-
-Deploy — Vercel builds client/dist and routes /api/* to the serverless Express function.
-
-Open https://<your-app>.vercel.app/api/health to verify the deployment.
-
-Schedule the checks. Since serverless functions cannot keep node-cron running, configure a free external cron service such as cron-job.org to call https://<your-app>.vercel.app/api/cron/run?key=<CRON_SECRET> every minute (or use Authorization: Bearer <CRON_SECRET> if supported).
+1. Import `amrutags288-hub/UptimeWatch` into Vercel using the **Other** Application Preset.
+2. Set `MONGO_URI`, `JWT_SECRET`, `CRON_SECRET`, and `NODE_ENV=production` in Vercel Environment Variables (and allow `0.0.0.0/0` in MongoDB Atlas Network Access).
+3. Deploy — Vercel builds `client/dist` and routes `/api/*` to the serverless Express function.
+4. Open `https://<your-app>.vercel.app/api/health` to verify the deployment.
+5. **Schedule the checks.** Since serverless functions cannot keep `node-cron` running, configure a free external cron service such as [cron-job.org](https://cron-job.org/) to call `https://<your-app>.vercel.app/api/cron/run?key=<CRON_SECRET>` every minute (or use `Authorization: Bearer <CRON_SECRET>` if supported).
 
 ## Testing & Known Limitations
 
