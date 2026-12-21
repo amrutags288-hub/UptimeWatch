@@ -55,12 +55,15 @@ UptimeWatch solves this by:
 
 ## Application Architecture
 
-```
-React SPA  --HTTP/JSON (JWT)-->  Express API  --Mongoose-->  MongoDB
-                                     ^
-                          node-cron job (every minute)
-          picks due monitors -> sends HTTP request -> saves CheckResult
-                  -> updates monitor status -> opens / closes Incident
+```mermaid
+flowchart LR
+    Client["React 19 + Vite SPA"] -->|"REST JSON + Bearer JWT"| API["Express 5 API / Vercel Serverless"]
+    API -->|"express-validator, Helmet & Rate Limit"| Routes["Auth / Monitors / Incidents / Dashboard / Cron"]
+    Routes -->|"Mongoose ODM (30-day TTL, unique open-incident index)"| DB[("MongoDB Atlas")]
+    Routes -->|"Check now / run due checks"| Checker["Checker Service"]
+    Scheduler["node-cron (local) / cron-job.org (Vercel)"] -->|"Every minute"| Checker
+    Checker -->|"SSRF guard + HTTP GET (10s Timeout)"| Sites["Monitored Websites & APIs"]
+    Checker -->|"Save result, open / resolve incident"| DB
 ```
 
 ### Project Structure
