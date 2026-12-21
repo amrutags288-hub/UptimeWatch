@@ -208,37 +208,37 @@ Result: all 5 test suites and 43 tests pass.
 
 ## Screenshots & Demonstration
 
-Live Deployment link: https://uptimewatch-ecru.vercel.app/
+* Live Deployment: [https://uptimewatch-ecru.vercel.app](https://uptimewatch-ecru.vercel.app/)
 
 **1. Login & Authentication**
 
-Users sign in with JWT-based authentication and only see their own monitors.
+Users sign in with JWT-based authentication to access their own private monitoring workspace.
 
 ![Login](docs/screenshots/01-login.png)
 
 **2. User Registration**
 
-New users create an account to get their own isolated monitoring workspace.
+New users register an account, and each user's monitors and incidents are isolated from everyone else's.
 
-![Register](docs/screenshots/02-register.png)
+![Register](docs/screenshots/02-Register.png)
 
 **3. Monitoring Dashboard**
 
-Lists every monitor with its Up/Down status, response time and last-checked time.
+Displays every monitor with its Up/Down status, response time and last-checked time, stored per user in MongoDB.
 
-![Dashboard](docs/screenshots/03-dashboard.png)
+![Dashboard](docs/screenshots/03-Dashboard.png)
 
 **4. Add Monitor**
 
-Configure the URL, expected status code and check interval for each monitor.
+Configure the target URL, expected HTTP status code and check interval for each monitor.
 
 ![Add Monitor](docs/screenshots/04-add-monitor.png)
 
 **5. SSRF Protection**
 
-Private and internal addresses (for example `localhost` and `169.254.169.254`) are rejected, and redirects are not followed, so a public URL cannot be used to reach internal hosts.
+Private and internal addresses such as `localhost` and `169.254.169.254` are rejected when adding a monitor. Redirects are also not followed, so a public URL cannot be used to reach an internal host.
 
-![SSRF protection](docs/screenshots/05-ssrf-blocked.png)
+![SSRF protection](docs/screenshots/05-SSRF-blocked.png)
 
 **6. Monitor Details & Response History**
 
@@ -248,15 +248,9 @@ Shows recent checks and response-time history for a single monitor.
 
 **7. Incident Tracking**
 
-An incident opens on the first failed check and resolves automatically when the monitor recovers, with the duration recorded. A unique partial index guarantees at most one open incident per monitor, even when checks overlap.
+An incident opens on the first failed check and resolves automatically when the monitor recovers, with the start time, resolved time and duration recorded. A unique partial index guarantees at most one open incident per monitor, even when checks overlap.
 
 ![Incidents](docs/screenshots/07-incidents.png)
-
-**8. Automated Tests**
-
-Backend tests cover the checker, incident lifecycle and URL guard.
-
-![Tests passing](docs/screenshots/08-tests.png)
 
 ## AI Development Experience & Code0 Activities
 
