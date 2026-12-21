@@ -195,16 +195,16 @@ Result: all 5 test suites and 43 tests pass.
 
 **Troubleshooting:** the project uses Mongoose 8 (MongoDB driver 6) and `mongodb-memory-server` 10, with the test MongoDB version pinned to 7.0.14 in `server/tests/env.js`. The first run downloads that binary (about 600 MB on Windows) and Jest allows 120 s per test hook, so on a slow connection run it once outside Jest first: `node -e "require('mongodb-memory-server').MongoMemoryServer.create().then(m => m.stop())"` from the `server` folder.
 
-### Known Limitations
+## Known Limitations
 
-- Checks run inside the API process (or via an external trigger when serverless). Overlapping runs from several servers could check a monitor twice; the unique incident index still prevents duplicate incidents.
-- In the serverless deployment checking depends on an external scheduler calling `/api/cron/run`; if that job stops, checks stop.
-- Up to 3 redirects are followed, and the SSRF guard validates only the original hostname, so a public URL that redirects to an internal address is not blocked.
-- Only HTTP GET checks with an exact status-code match; no keyword, SSL-expiry, TCP or ping checks.
-- No e-mail or chat alerts; incidents are visible in the app only.
-- No refresh tokens or password reset. The JWT lasts 7 days and is stored in `localStorage`.
-- Checks run in parallel without a concurrency cap, which is fine for 10 monitors per user but would need batching at scale.
-- Check history is kept for 30 days (TTL index) to keep storage small.
+* On serverless (Vercel), scheduled checks depend on an external scheduler calling `/api/cron/run`; if it stops, scheduled checks stop (**Check now** still works).
+* Overlapping runs from several servers could check a monitor twice; the unique partial index still prevents duplicate open incidents.
+* Redirects are not followed (`maxRedirects: 0`) to block SSRF via redirect, so a site that redirects (e.g. http to https) reports Down unless its expected status is the redirect code.
+* Only HTTP GET checks with an exact status-code match; no keyword, SSL-expiry, TCP or ping checks.
+* No e-mail or chat alerts; incidents are visible in the app only.
+* No refresh tokens or password reset; the JWT lasts 7 days and is stored in `localStorage`.
+* Checks run in parallel without a concurrency cap, which is fine for 10 monitors per user but would need batching at scale.
+* Check history is kept for 30 days (TTL index).
 
 ## Screenshots & Demonstration
 
