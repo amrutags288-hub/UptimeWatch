@@ -1,4 +1,4 @@
-<img width="959" height="462" alt="image" src="https://github.com/user-attachments/assets/03a2f503-b33b-4644-a4f7-063cf4eb6b64" /># UptimeWatch - Website & API Uptime Monitoring Platform
+# UptimeWatch - Website & API Uptime Monitoring Platform
 
 Live application: https://uptimewatch-ecru.vercel.app/
 
